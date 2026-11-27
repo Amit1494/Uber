@@ -23,7 +23,7 @@ public class RideController {
     public ResponseEntity<RideResponse> requestRide(
             @Valid @RequestBody RideRequest rideRequest){
         log.info("Ride Request Received from rider:{}",rideRequest.getRiderId());
-        return ResponseEntity.status(HttpStatus.CREATED).body(rideService.requestRide());
+        return ResponseEntity.status(HttpStatus.CREATED).body(rideService.requestRide(rideRequest));
 
     }
     @GetMapping("/{rideId}")
